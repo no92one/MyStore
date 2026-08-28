@@ -1,14 +1,15 @@
 import ProductsList from "./components/ProductsList.jsx";
 import CreateProductsForm from "./components/CreateProductsForm.jsx";
 import { useEffect, useState } from "react";
+import Products from "./tools/Products.js";
 
 export default function App() {
+    const ProductsAPI = new Products()
     const [products, setProducts] = useState([])
 
     async function getProducts() {
-        const response = await fetch("/api/products")
-        const result = await response.json()
-
+        const { response, result } = await ProductsAPI.getAll()
+        
         if (response.ok) {
             setProducts(result)
         } else {

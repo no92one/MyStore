@@ -1,6 +1,8 @@
 import { useState } from "react";
+import Products from "../tools/Products.js";
 
 export default function CreateProductsForm({ setProducts }) {
+    const productsAPI = new Products()
     const [name, setName] = useState("")
     const [price, setPrice] = useState(0)
     const [stock, setStock] = useState(0)
@@ -9,17 +11,8 @@ export default function CreateProductsForm({ setProducts }) {
         event.preventDefault();
         console.log("Skapar ny produkt!")
         console.log(`Name - ${name}, Price - ${price}, Stock - ${stock}`)
-        
-        const response = await fetch("/api/products", {
-            method: "POST",
-            headers: { "Content-type": "application/json" },
-            body: JSON.stringify({
-                "name": name,
-                "price": price,
-                "stock": stock
-            })
-        })
-        const result = await response.json()
+
+        const { response, result } = await productsAPI.post(name, price, stock)
 
         if (response.ok) {
             setProducts(previousProducts => [...previousProducts, result])

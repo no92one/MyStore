@@ -29,19 +29,19 @@ export default function CreateProductsForm() {
         <form onSubmit={postProduct}>
             <input type="text"
                 placeholder="Name"
-                defaultValue={name}
+                value={name}
                 onChange={e => setName(e.target.value)}
                 required />
 
             <input type="number"
                 placeholder="Price"
-                defaultValue={price}
+                value={price}
                 onChange={e => setPrice(Number(e.target.value))}
                 required />
 
             <input type="number"
                 placeholder="Stock"
-                defaultValue={stock}
+                value={stock}
                 onChange={e => setStock(Number(e.target.value))}
                 required />
 

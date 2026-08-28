@@ -1,32 +1,16 @@
-import { useEffect, useState } from "react"
+import ProductsList from "./components/ProductsList.jsx";
+import CreateProductsForm from "./components/CreateProductsForm.jsx";
 
 export default function App() {
-    const [products, setProducts] = useState([])
-
-    async function getProducts() {
-        const response = await fetch("/api/products")
-        const result = await response.json()
-
-        if (response.ok) {
-            setProducts(result)
-        } else {
-            console.log("Fetching products failed!")
-        }
-    }
-
-    useEffect(() => {
-        getProducts()
-    }, [])
 
     return <>
         <h1>Welcome to MyStore!</h1>
 
-        {
-            products.map(p => {
-                return <div key={p.id}>
-                    <h3>{p.name}</h3>
-                </div>
-            })
-        }
+        <h2>Create new products</h2>
+        <CreateProductsForm />
+
+        <h2>Products</h2>
+        <ProductsList />
+
     </>
 }

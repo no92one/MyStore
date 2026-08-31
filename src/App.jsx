@@ -9,24 +9,24 @@ export default function App() {
             header ligger utanför Outlet och kommer därför
             att visas på alla sidor som använder App som layout.
         */}
-        <header>
-            <NavBar />
-        </header>
-        
-        <main>
+        <div id="page-content">
+            <header>
+                <NavBar />
+            </header>
+
             {/*
                 Outlet fungerar som en plats där React Router
                 renderar den aktuella child-routen.
-
+                
                 Exempel:
                 "/"            -> <Home />
                 "/calculator"  -> <Calculator />
-
+                
                 Både Home och Calculator kommer alltså att visas
                 här inne beroende på vilken URL användaren besöker.
-            */}
+                */}
             <Outlet />
-        </main>
+        </div>
 
         {/*
             Även footern ligger utanför Outlet och visas därför

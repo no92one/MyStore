@@ -40,7 +40,7 @@ export default function Home() {
         getProducts()
     }, [])
 
-    return <>
+    return <main id="home-page">
         <h1>Welcome to MyStore!</h1>
 
         <h2>Create new products</h2>
@@ -59,5 +59,5 @@ export default function Home() {
         */}
         <ProductsList products={products} />
 
-    </>
+    </main>
 }

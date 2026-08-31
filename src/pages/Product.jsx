@@ -20,7 +20,7 @@ export default function Product() {
         getProductInfo()
     }, [])
 
-    return <>
+    return <main id="product-page">
         {
             !product ?
                 <h1>Produkten hittades inte!</h1>
@@ -31,6 +31,6 @@ export default function Product() {
                     <p>Stock: {product.stock}</p>
                 </>
         }
-    </>
+    </main>
 }
 

@@ -9,19 +9,26 @@ export default function Calculator() {
     setResult(tal1 + tal2)
   }, [tal1, tal2])
 
-  return <>
+  return <main id="calculator-page">
     <h1>Welcome to MyStore's Calculator!</h1>
-    <input
-      type="number"
-      value={tal1}
-      onChange={element => setTal1(Number(element.target.value))}
-    />
-    <input
-      type="number"
-      value={tal2}
-      onChange={element => setTal2(Number(element.target.value))}
-    />
+    <label>
+      Tal 1:
+      <input
+        type="number"
+        value={tal1}
+        onChange={element => setTal1(Number(element.target.value))}
+      />
+    </label>
+
+    <label>
+      Tal 2:
+      <input
+        type="number"
+        value={tal2}
+        onChange={element => setTal2(Number(element.target.value))}
+      />
+    </label>
 
     <p>{tal1} + {tal2} = {result}</p>
-  </>
+  </main>
 }

@@ -1,0 +1,23 @@
+#navBar {
+    background-color: var(--color-background-secondary);
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: 5px;
+    padding: 10px 0;
+    display: flex;
+    justify-content: center;
+    gap: 5%;
+}
+
+#navBar a {
+    color: var(--color-text);
+    padding: 8px 16px;
+    border-radius: 5px;
+    transition:
+        background-color 0.2s,
+        color 0.2s;
+}
+
+#navBar a:hover {
+    background-color: var(--color-primary);
+    color: var(--color-on-accent);
+}

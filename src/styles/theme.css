@@ -1,0 +1,69 @@
+/* ========================================
+   LIGHT THEME - CATPPUCCIN LATTE
+   ======================================== */
+
+:root {
+    /* Backgrounds */
+    --color-background: #eff1f5;
+    --color-background-secondary: #e6e9ef;
+
+    /* Surfaces */
+    --color-surface: #ccd0da;
+    --color-surface-hover: #bcc0cc;
+
+    /* Text */
+    --color-text: #4c4f69;
+    --color-text-muted: #6c6f85;
+
+    /* Borders */
+    --color-border: #acb0be;
+
+    /* Accent colors */
+    --color-primary: #8839ef;
+    --color-primary-hover: #7287fd;
+
+    --color-link: #1e66f5;
+
+    /* Status colors */
+    --color-success: #40a02b;
+    --color-warning: #df8e1d;
+    --color-error: #d20f39;
+
+    /* Text placed on accent colors */
+    --color-on-accent: #eff1f5;
+}
+
+
+/* ========================================
+   DARK THEME - CATPPUCCIN MOCHA
+   ======================================== */
+
+[data-theme="dark"] {
+    /* Backgrounds */
+    --color-background: #1e1e2e;
+    --color-background-secondary: #181825;
+
+    /* Surfaces */
+    --color-surface: #313244;
+    --color-surface-hover: #45475a;
+
+    /* Text */
+    --color-text: #cdd6f4;
+    --color-text-muted: #a6adc8;
+
+    /* Borders */
+    --color-border: #585b70;
+
+    /* Accent colors */
+    --color-primary: #cba6f7;
+    --color-primary-hover: #b4befe;
+
+    --color-link: #89b4fa;
+
+    /* Status colors */
+    --color-success: #a6e3a1;
+    --color-warning: #f9e2af;
+    --color-error: #f38ba8;
+
+    --color-on-accent: #1e1e2e;
+}

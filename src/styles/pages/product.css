@@ -1,0 +1,12 @@
+#product-page {
+    padding: 30px;
+
+    h1 {
+        color: var(--color-primary);
+    }
+
+    p {
+        color: var(--color-text-muted);
+        margin-top: 10px;
+    }
+}

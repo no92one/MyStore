@@ -16,7 +16,7 @@ export default function CreateProductsForm({ setProducts }) {
         event.preventDefault();
         console.log("Skapar ny produkt!")
         console.log(`Name - ${name}, Price - ${price}, Stock - ${stock}`)
-        
+
         // Skickar en POST-request till API:t för att skapa
         // en ny produkt.
         const response = await fetch("/api/products", {
@@ -48,39 +48,45 @@ export default function CreateProductsForm({ setProducts }) {
     }
 
     return <>
-        
+
         {/* 
             När formuläret skickas körs funktionen postProduct.
         */}
-        <form onSubmit={postProduct}>
+        <form onSubmit={postProduct} className="form">
             {/*
                 value={name} betyder att React-state bestämmer
                 vilket värde inputfältet ska visa.
                 onChange körs varje gång användaren skriver och
                 uppdaterar state med det nya värdet.
             */}
-            <input type="text"
-                placeholder="Name"
-                value={name}
-                onChange={e => setName(e.target.value)}
-                required />
+            <label>Name:
+                <input type="text"
+                    placeholder="Name"
+                    value={name}
+                    onChange={e => setName(e.target.value)}
+                    required />
+            </label>
 
             {/*
                 e.target.value från ett inputfält är normalt en string.
                 Number() används därför för att omvandla värdet
                 till ett number innan det sparas i state.
             */}
-            <input type="number"
-                placeholder="Price"
-                value={price}
-                onChange={e => setPrice(Number(e.target.value))}
-                required />
+            <label>Price:
+                <input type="number"
+                    placeholder="Price"
+                    value={price}
+                    onChange={e => setPrice(Number(e.target.value))}
+                    required />
+            </label>
 
-            <input type="number"
-                placeholder="Stock"
-                value={stock}
-                onChange={e => setStock(Number(e.target.value))}
-                required />
+            <label>Stock:
+                <input type="number"
+                    placeholder="Stock"
+                    value={stock}
+                    onChange={e => setStock(Number(e.target.value))}
+                    required />
+            </label>
 
             <button type="submit">Post product</button>
         </form>

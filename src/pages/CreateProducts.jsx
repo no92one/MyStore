@@ -28,7 +28,10 @@ export default function CreateProducts() {
         console.log(result)
     }
 
-    return <>
+    return <main id="create-products-page">
+
+        <h1>Create a new product</h1>
+
         <form onSubmit={postProduct} class="form">
             <label>Name:
                 <input type="text"
@@ -54,5 +57,5 @@ export default function CreateProducts() {
             </label>
             <button type="submit">Post product</button>
         </form>
-    </>
+    </main>
 }

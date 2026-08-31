@@ -3,7 +3,7 @@ import { Link } from "react-router"
 // products tas emot som en prop från parent-komponenten, i vårt fall Home.
 export default function ProductsList({ products }) {
 
-    return <section id="productsList">
+    return <section id="products-list">
         {
             /*
                 map() går igenom alla produkter i arrayen

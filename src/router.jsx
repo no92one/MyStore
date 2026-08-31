@@ -2,6 +2,7 @@ import { createBrowserRouter } from "react-router";
 import App from "./App.jsx";
 import Calculator from "./pages/Calculator.jsx";
 import Home from "./pages/Home.jsx";
+import Product from "./pages/Product.jsx";
 
 // createBrowserRouter skapar själva routern för applikationen.
 // Här definierar vi vilka URL:er som finns och vilka komponenter
@@ -37,6 +38,10 @@ const router = createBrowserRouter([
                 // en undersida till vår huvud-route.
                 path: "/calculator",
                 element: <Calculator />
+            },
+            {
+                path: "product/:product_id",
+                element: <Product />
             }
         ]
     },

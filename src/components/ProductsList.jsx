@@ -1,7 +1,9 @@
+import { Link } from "react-router"
+
 // products tas emot som en prop från parent-komponenten, i vårt fall Home.
 export default function ProductsList({ products }) {
 
-    return <>
+    return <section id="productsList">
         {
             /*
                 map() går igenom alla produkter i arrayen
@@ -16,9 +18,9 @@ export default function ProductsList({ products }) {
                     listan renderas om.
                 */
                 return <div key={p.id}>
-                    <h3>{p.name}</h3>
+                    <Link to={`/product/${p.id}`} >{p.name}</Link>
                 </div>
             })
         }
-    </>
+    </section>
 }

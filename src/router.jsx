@@ -3,6 +3,8 @@ import App from "./App.jsx";
 import Calculator from "./pages/Calculator.jsx";
 import Home from "./pages/Home.jsx";
 import Product from "./pages/Product.jsx";
+import Products from "./pages/Products.jsx";
+import CreateProducts from "./pages/CreateProducts.jsx";
 
 // createBrowserRouter skapar själva routern för applikationen.
 // Här definierar vi vilka URL:er som finns och vilka komponenter
@@ -42,7 +44,22 @@ const router = createBrowserRouter([
             {
                 path: "product/:product_id",
                 element: <Product />
-            }
+            },
+            {
+                path: "products",
+                element: <Products />,
+                loader: async () => {
+                    const response = await fetch("/api/products")
+                    const result = await response.json()
+
+                    return result
+                },
+                hydrateFallbackElement: <h1>Loading data...</h1>
+            },
+            {
+                path: "create/products",
+                element: <CreateProducts />
+            },
         ]
     },
 ]);
